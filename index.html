@@ -534,6 +534,15 @@ li{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-s
     $('#d-close').addEventListener('click', closeDetail);
     $('#sheet').addEventListener('click', function(e){ if(e.target===this) closeDetail(); });
 
+    // 주소 뒤에 #loc=위도,경도 를 붙이면 그 지점 기준으로 열린다 (예: 출발지 고정)
+    var m = /(?:^#|&)loc=(-?[\d.]+),(-?[\d.]+)/.exec(location.hash || '');
+    if(m && isFinite(m[1]) && isFinite(m[2])){
+      POS = { lat:parseFloat(m[1]), lon:parseFloat(m[2]) };
+      state.sort = 'near';
+      setGeoBar('지정한 위치 기준 · 가까운 순');
+    }
+    syncSort();
+
     $('#lockbtn').addEventListener('click', function(){
       try{ localStorage.removeItem(LS_KEY); }catch(e){}
       location.reload();
